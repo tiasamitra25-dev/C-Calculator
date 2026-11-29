@@ -2,6 +2,64 @@
 <html>
 <head>
     <title>My Calculator</title>
+
+    <style>
+        body {
+            background-color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background-color: #222222;
+            padding: 20px;
+            border-radius: 20px;
+            width: 300px;
+        }
+
+        #display {
+            width: 100%;
+            height: 70px;
+            font-size: 30px;
+            text-align: right;
+            margin-bottom: 15px;
+            background-color: #333333;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 60px;
+            font-size: 22px;
+            border: none;
+            border-radius: 50%;
+            background-color: #444444;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #666666;
+        }
+
+        button:last-child {
+            background-color: orange;
+        }
+    </style>
+
 </head>
 <body>
 
