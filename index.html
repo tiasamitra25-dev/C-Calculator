@@ -23,14 +23,14 @@
 
         #display {
             width: 100%;
-            height: 70px;
-            font-size: 30px;
-            text-align: right;
-            margin-bottom: 15px;
+            height: 60px;
             background-color: #333333;
             color: white;
+            font-size: 30px;
+            text-align: right;
             border: none;
             border-radius: 10px;
+            margin-bottom: 15px;
             box-sizing: border-box;
             padding: 10px;
         }
@@ -43,27 +43,34 @@
 
         button {
             height: 60px;
-            font-size: 22px;
             border: none;
             border-radius: 50%;
-            background-color: #444444;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #555555;
             color: white;
             cursor: pointer;
         }
 
         button:hover {
-            background-color: #666666;
+            background-color: #777777;
         }
 
-        button:last-child {
+        .operator {
             background-color: orange;
         }
+
+        .equal {
+            background-color: green;
+        }
+
+        .clear {
+            background-color: red;
+        }
     </style>
-
 </head>
-<body>
 
-    <h1>My Calculator</h1>
+<body>
 
     <div class="calculator">
 
@@ -71,34 +78,114 @@
 
         <div class="buttons">
 
-            <button>AC</button>
-            <button>DEL</button>
-            <button>%</button>
-            <button>÷</button>
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button onclick="deleteNumber()">DEL</button>
+            <button onclick="percentage()">%</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
 
-            <button>7</button>
-            <button>8</button>
-            <button>9</button>
-            <button>×</button>
+            <button onclick="inputNumber('7')">7</button>
+            <button onclick="inputNumber('8')">8</button>
+            <button onclick="inputNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
 
-            <button>4</button>
-            <button>5</button>
-            <button>6</button>
-            <button>-</button>
+            <button onclick="inputNumber('4')">4</button>
+            <button onclick="inputNumber('5')">5</button>
+            <button onclick="inputNumber('6')">6</button>
+            <button class="operator" onclick="chooseOperator('-')">−</button>
 
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>+</button>
+            <button onclick="inputNumber('1')">1</button>
+            <button onclick="inputNumber('2')">2</button>
+            <button onclick="inputNumber('3')">3</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
 
-            <button>00</button>
-            <button>0</button>
-            <button>.</button>
-            <button>=</button>
+            <button onclick="inputNumber('00')">00</button>
+            <button onclick="inputNumber('0')">0</button>
+            <button onclick="inputNumber('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
 
         </div>
-
     </div>
+
+    <script>
+        let display = document.getElementById("display");
+        let firstNumber = "";
+        let operator = "";
+        let shouldReset = false;
+
+        function inputNumber(number) {
+            if (shouldReset) {
+                display.value = "0";
+                shouldReset = false;
+            }
+
+            if (number === "." && display.value.includes(".")) {
+                return;
+            }
+
+            if (display.value === "0" && number !== ".") {
+                display.value = number;
+            } else {
+                display.value += number;
+            }
+        }
+
+        function chooseOperator(op) {
+            firstNumber = display.value;
+            operator = op;
+            shouldReset = true;
+        }
+
+        function calculate() {
+            let secondNumber = display.value;
+            let result;
+
+            if (operator === "+") {
+                result = Number(firstNumber) + Number(secondNumber);
+            } else if (operator === "-") {
+                result = Number(firstNumber) - Number(secondNumber);
+            } else if (operator === "*") {
+                result = Number(firstNumber) * Number(secondNumber);
+            } else if (operator === "/") {
+                result = Number(firstNumber) / Number(secondNumber);
+            } else {
+                return;
+            }
+
+            if (!Number.isFinite(result)) {
+                display.value = "Error";
+            } else {
+                display.value = result;
+            }
+
+            firstNumber = "";
+            operator = "";
+            shouldReset = true;
+        }
+
+        function clearDisplay() {
+            display.value = "0";
+            firstNumber = "";
+            operator = "";
+            shouldReset = false;
+        }
+
+        function deleteNumber() {
+            if (shouldReset) {
+                shouldReset = false;
+            }
+
+            if (display.value.length > 1) {
+                display.value = display.value.slice(0, -1);
+            } else {
+                display.value = "0";
+            }
+        }
+
+        function percentage() {
+            display.value = Number(display.value) / 100;
+            shouldReset = true;
+        }
+    </script>
 
 </body>
 </html>
